@@ -41,6 +41,22 @@ def load_config(config_path: str | None = None) -> dict[str, Any]:
     if os.getenv("AUTHLOOKUP_OLLAMA_BASE_URL"):
         _config["ollama"]["base_url"] = os.getenv("AUTHLOOKUP_OLLAMA_BASE_URL")
 
+    _config["neo4j"] = _config.get("neo4j", {})
+    if os.getenv("AUTHLOOKUP_NEO4J_URI"):
+        _config["neo4j"]["uri"] = os.getenv("AUTHLOOKUP_NEO4J_URI")
+    if os.getenv("AUTHLOOKUP_NEO4J_USER"):
+        _config["neo4j"]["user"] = os.getenv("AUTHLOOKUP_NEO4J_USER")
+    if os.getenv("AUTHLOOKUP_NEO4J_PASSWORD"):
+        _config["neo4j"]["password"] = os.getenv("AUTHLOOKUP_NEO4J_PASSWORD")
+    if os.getenv("AUTHLOOKUP_NEO4J_DATABASE"):
+        _config["neo4j"]["database"] = os.getenv("AUTHLOOKUP_NEO4J_DATABASE")
+
+    _config["extraction"] = _config.get("extraction", {})
+    if os.getenv("AUTHLOOKUP_EXTRACTION_MODEL"):
+        _config["extraction"]["model"] = os.getenv("AUTHLOOKUP_EXTRACTION_MODEL")
+    if os.getenv("AUTHLOOKUP_EXTRACTION_PROVIDER"):
+        _config["extraction"]["provider"] = os.getenv("AUTHLOOKUP_EXTRACTION_PROVIDER")
+
     return _config
 
 

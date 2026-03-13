@@ -60,3 +60,10 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Plan / spec files (do not commit)
+.cursor/
+*.plan.md
+AuthLookup-GraphRAG-PROJECT.md
+AuthLookup-Phase1-Spec.md
+AuthLookup-Phase2-Spec.md

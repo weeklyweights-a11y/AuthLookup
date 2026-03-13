@@ -3,6 +3,9 @@
 import json
 import streamlit as st
 
+from src.config import get_config
+from src.core.hybrid_retriever import HybridRetriever
+from src.core.input_parser import parse as parse_input
 from src.lookup.cpt_lookup import CPTLookup
 from src.lookup.policy_lookup import PolicyLookup
 from src.fhir.crd_generator import generate_crd_response
@@ -33,12 +36,9 @@ def check_ollama_available() -> tuple[bool, str]:
         return False, f"Ollama not available: {e}. Start Ollama (ollama serve) and pull the model (ollama pull qwen2.5-coder:3b)."
 
 
-def parse_input_with_llm(query: str, client):
-    """Parse procedure and payer from query using LLM."""
-    from src.llm.prompt_manager import format_prompt
-    prompt = format_prompt("input_parser", query=query)
-    result = client.extract_json(prompt)
-    return result.get("procedure", query), result.get("payer", "Unknown")
+def _retrieval_mode() -> str:
+    """Return retrieval.mode from config; default vector."""
+    return get_config().get("retrieval", {}).get("mode", "vector")
 
 
 def run_app() -> None:
@@ -57,20 +57,38 @@ def run_app() -> None:
         placeholder="e.g., brain MRI with contrast, Blue Cross",
     )
 
+    mode = _retrieval_mode()
+    if mode not in ("vector", "hybrid", "graph_only"):
+        mode = "vector"
+
     if st.button("Search", type="primary") and query:
         with st.spinner("Looking up requirements..."):
             try:
                 client = get_ollama_client()
-                procedure, payer = parse_input_with_llm(query, client)
+                parsed = parse_input(query, client)
+                procedure = parsed.get("procedure") or query
+                payer = parsed.get("payer") or "Unknown"
+                diagnosis = parsed.get("diagnosis")
+
                 cpt_lookup = CPTLookup()
-                cpt_result = cpt_lookup.find_code_with_llm(procedure or query, client)
+                cpt_result = cpt_lookup.find_code_with_llm(procedure, client)
 
                 if not cpt_result.get("code"):
                     st.error("Could not map procedure to CPT code. Try being more specific.")
                     return
 
-                policy_lookup = PolicyLookup()
-                requirements = policy_lookup.get_requirements(cpt_result["code"], payer, client)
+                if mode in ("hybrid", "graph_only"):
+                    parsed_query = {
+                        "cpt_code": cpt_result["code"],
+                        "payer": payer,
+                        "diagnosis": diagnosis,
+                        "raw_query": query,
+                    }
+                    hybrid = HybridRetriever(skip_vector=(mode == "graph_only"))
+                    requirements = hybrid.retrieve(parsed_query, client)
+                else:
+                    policy_lookup = PolicyLookup()
+                    requirements = policy_lookup.get_requirements(cpt_result["code"], payer, client)
 
                 # Results full-width (primary focus for staff)
                 st.subheader("Results")

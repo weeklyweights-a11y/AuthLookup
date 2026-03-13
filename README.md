@@ -4,7 +4,14 @@
 
 ## Demo
 
-<video src="https://raw.githubusercontent.com/weeklyweights-a11y/AuthLookup/master/docs/DEMO.mp4" controls width="640" title="AuthLookup Demo">Your browser does not support the video tag.</video>
+GitHub doesn’t display inline MP4 players in READMEs. Use either option below:
+
+| Option | Link |
+|--------|------|
+| **Open video in new tab** | [▶ Watch DEMO.mp4](docs/DEMO.mp4) |
+| **Embed with YouTube** | Upload `docs/DEMO.mp4` to YouTube (unlisted), then paste the video URL here so GitHub can show the player. |
+
+For a demo that **plays directly on this page**, upload the video to YouTube and replace the line above with your YouTube link (e.g. `https://www.youtube.com/watch?v=YOUR_VIDEO_ID`). GitHub will render it as an embedded player.
 
 ---
 
@@ -142,7 +149,7 @@ python scripts/seed_vector_db.py
 
 ## Architecture
 
-AuthLookup uses a **RAG (Retrieval Augmented Generation)** pipeline: retrieve policy data, then use an LLM to parse, extract, and rewrite for staff.
+AuthLookup uses a **RAG (Retrieval Augmented Generation)** pipeline: retrieve policy data, then use an LLM to parse, extract, and rewrite for staff. It supports **hybrid retrieval**: graph-first lookups via Neo4j when the graph is populated, with ChromaDB vector search as fallback. Set `retrieval.mode` in `config/default.yaml` to `vector`, `hybrid`, or `graph_only`.
 
 ### End-to-end flow
 
@@ -189,6 +196,15 @@ Query: "brain MRI with contrast, Medicare"
 - **Anthem** → `parsed_json` (JSON files)
 
 Add payers in `config/default.yaml` under `policy_sources` — no code changes needed.
+
+### Optional: Neo4j (GraphRAG)
+
+For structured policy reasoning over a graph, use Neo4j and the graph ingest scripts (requires Phase 1 schema and PROJECT Phase 2 data in the graph):
+
+- **Schema:** `python scripts/init_graph_schema.py`
+- **Entity extraction:** `python scripts/ingest_policies_to_graph.py` (Policy nodes with `raw_text` → ClinicalCriteria, DocumentationRequirement, DenialReason, Diagnosis, Alternative)
+
+Configure `neo4j` and `extraction` in `config/default.yaml`; env overrides: `AUTHLOOKUP_NEO4J_URI`, `AUTHLOOKUP_EXTRACTION_MODEL`, etc.
 
 ## Troubleshooting
 

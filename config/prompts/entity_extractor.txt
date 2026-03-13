@@ -1,0 +1,25 @@
+You are extracting structured medical entities from a medical insurance policy document. Extract ONLY entities explicitly stated in the text. Do not hallucinate criteria, diagnoses, or requirements. If a section has no denial reasons or alternatives, return an empty array. Include ICD-10 codes only if mentioned or clearly implied in the text. For denial_reasons, when preventable is true, set prevented_by_doc to the description of the documentation requirement that prevents that denial (used to link nodes in the graph).
+
+Policy text:
+{policy_text}
+
+Return ONLY valid JSON with this exact structure (no markdown fences, no explanation):
+{{
+  "clinical_criteria": [
+    {{ "description": "...", "criteria_type": "medical_necessity", "logic": "ANY_OF" }}
+  ],
+  "documentation_requirements": [
+    {{ "description": "...", "doc_type": "clinical_notes", "required": true }}
+  ],
+  "denial_reasons": [
+    {{ "description": "...", "frequency": "common", "preventable": true, "prevented_by_doc": "description of doc that prevents this" }}
+  ],
+  "diagnoses": [
+    {{ "icd10_code": "G35", "description": "Multiple Sclerosis", "category": "Neurological" }}
+  ],
+  "alternatives": [
+    {{ "name": "MRI Brain without Contrast", "cpt_code": "70551", "reason": "Often sufficient when..." }}
+  ]
+}}
+
+Use empty arrays [] for any section with no matching content.

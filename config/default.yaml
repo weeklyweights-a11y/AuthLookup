@@ -21,6 +21,20 @@ ollama:
   timeout: 60
   retries: 2
 
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "password"
+  database: "authlookup"
+
+extraction:
+  model: "llama3:8b"
+  provider: "ollama"
+
+retrieval:
+  mode: "vector"  # set to "hybrid" after graph is populated and validated
+  graph_confidence_threshold: 0.8
+
 vector_store:
   collection_name: "authlookup_policies"
   chunk_size: 1000

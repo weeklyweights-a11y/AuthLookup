@@ -1,10 +1,12 @@
-Extract the medical procedure and insurance payer from the user's query.
+Extract the medical procedure, insurance payer, and diagnosis (if mentioned) from the user's query.
 
 User query: "{query}"
 
 Return ONLY a JSON object with this exact structure (no other text):
-{{"procedure": "the procedure description", "payer": "the insurance/payer name"}}
+{{"procedure": "the procedure description", "payer": "the insurance/payer name", "diagnosis": "condition or ICD when mentioned, or null"}}
 
+If the user does not mention a diagnosis or condition, set "diagnosis" to null.
 Examples:
-- "brain MRI with contrast, Blue Cross" -> {{"procedure": "brain MRI with contrast", "payer": "Blue Cross"}}
-- "I need prior auth for CT spine, Aetna" -> {{"procedure": "CT spine", "payer": "Aetna"}}
+- "brain MRI with contrast, Blue Cross" -> {{"procedure": "brain MRI with contrast", "payer": "Blue Cross", "diagnosis": null}}
+- "I need prior auth for CT spine, Aetna" -> {{"procedure": "CT spine", "payer": "Aetna", "diagnosis": null}}
+- "MRI brain for a patient with MS, Medicare" -> {{"procedure": "MRI brain", "payer": "Medicare", "diagnosis": "MS"}}
