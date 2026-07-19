@@ -1,7 +1,6 @@
 """ChromaDB vector store for policy chunks."""
 
 from pathlib import Path
-from typing import Any
 
 from src.config import get_config
 

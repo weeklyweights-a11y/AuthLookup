@@ -20,7 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.config import get_config
 
-
 # Body-part synonym expansion: add these keywords when description contains trigger phrases.
 # So "MRI of the knee" matches 73721 (lower extremity joint) via knee/joint/lwr/extre.
 BODY_PART_SYNONYMS: list[tuple[list[str], list[str]]] = [

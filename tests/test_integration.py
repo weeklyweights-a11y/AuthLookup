@@ -1,11 +1,10 @@
 """Integration tests."""
 
-import pytest
 
-from src.lookup.cpt_lookup import CPTLookup
-from src.lookup.policy_lookup import PolicyLookup
 from src.fhir.crd_generator import generate_crd_response
 from src.fhir.dtr_generator import generate_dtr_questionnaire
+from src.lookup.cpt_lookup import CPTLookup
+from src.lookup.policy_lookup import PolicyLookup
 
 
 def test_integration_cpt_to_fhir_no_ollama():

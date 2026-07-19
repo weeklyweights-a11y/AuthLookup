@@ -1,9 +1,8 @@
 """Tests for LLM module."""
 
-import pytest
 
 from src.llm.json_extractor import extract_json, extract_json_with_fallback
-from src.llm.prompt_manager import load_prompt, format_prompt, get_prompts_dir
+from src.llm.prompt_manager import format_prompt, get_prompts_dir, load_prompt
 
 
 def test_extract_json_simple():

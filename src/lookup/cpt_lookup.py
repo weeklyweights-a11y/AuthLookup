@@ -6,7 +6,6 @@ from typing import Any
 
 from src.config import get_config
 
-
 # Body-part alignment: procedure terms -> description/keyword terms that indicate a match.
 # E.g. "knee" in query should strongly prefer codes with "lower extremity" / "joint".
 BODY_PART_ALIGNMENT: dict[str, list[str]] = {

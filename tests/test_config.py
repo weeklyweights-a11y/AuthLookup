@@ -1,10 +1,8 @@
 """Tests for config loader."""
 
-from pathlib import Path
 
-import pytest
 
-from src.config.loader import load_config, get_config
+from src.config.loader import get_config, load_config
 
 
 def test_load_config():

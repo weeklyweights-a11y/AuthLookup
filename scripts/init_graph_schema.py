@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.config import get_config
 from src.core.graph_store import GraphStore
 
-
 # Unique constraints per spec: CPTCode.code, Payer.name, Policy.policy_id, Diagnosis.icd10_code
 CONSTRAINTS = [
     "CREATE CONSTRAINT cptcode_code IF NOT EXISTS FOR (n:CPTCode) REQUIRE n.code IS UNIQUE",

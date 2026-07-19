@@ -1,15 +1,16 @@
 """Streamlit application for AuthLookup."""
 
 import json
+
 import streamlit as st
 
 from src.config import get_config
 from src.core.hybrid_retriever import HybridRetriever
 from src.core.input_parser import parse as parse_input
-from src.lookup.cpt_lookup import CPTLookup
-from src.lookup.policy_lookup import PolicyLookup
 from src.fhir.crd_generator import generate_crd_response
 from src.fhir.dtr_generator import generate_dtr_questionnaire
+from src.lookup.cpt_lookup import CPTLookup
+from src.lookup.policy_lookup import PolicyLookup
 
 
 def main() -> None:
@@ -30,8 +31,8 @@ def check_ollama_available() -> tuple[bool, str]:
         client = get_ollama_client()
         client.query("ok")
         return True, ""
-    except ImportError as e:
-        return False, f"ollama package required. Install with: pip install ollama"
+    except ImportError:
+        return False, "ollama package required. Install with: pip install ollama"
     except Exception as e:
         return False, f"Ollama not available: {e}. Start Ollama (ollama serve) and pull the model (ollama pull qwen2.5-coder:3b)."
 

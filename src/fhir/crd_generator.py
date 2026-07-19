@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from src.fhir.fhir_utils import generate_id, fhir_datetime, cpt_coding
+from src.fhir.fhir_utils import cpt_coding, fhir_datetime, generate_id
 
 
 def generate_crd_response(cpt_code: str, requirements: dict[str, Any]) -> dict[str, Any]:

@@ -6,7 +6,7 @@ into Cypher traversals and returns structured PA lookup results.
 Uses template-based Cypher queries (not LLM-generated) for reliability.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from src.core.graph_store import GraphStore

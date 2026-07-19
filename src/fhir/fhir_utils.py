@@ -1,6 +1,6 @@
 """Shared FHIR utilities."""
-from datetime import datetime
 import uuid
+from datetime import datetime
 
 
 def generate_id(prefix: str = "authlookup") -> str:

@@ -4,7 +4,7 @@ import pytest
 
 pytest.importorskip("fitz", reason="pymupdf not installed")
 
-from src.ingestion.pdf_parser import extract_text_from_pdf, ParsedPdf
+from src.ingestion.pdf_parser import ParsedPdf, extract_text_from_pdf
 
 
 def test_extract_nonexistent_pdf_raises():

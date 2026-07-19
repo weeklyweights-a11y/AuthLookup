@@ -6,7 +6,6 @@ from typing import Any
 
 import yaml
 
-
 _config: dict[str, Any] | None = None
 
 
