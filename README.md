@@ -2,16 +2,6 @@
 
 **Prior Authorization Lookup Tool** — Turn natural language into clear PA requirements in seconds, not hours.
 
-## Demo
-
-GitHub doesn’t display inline MP4 players in READMEs. Use either option below:
-
-| Option | Link |
-|--------|------|
-| **Open video in new tab** | [▶ Watch DEMO.mp4](docs/DEMO.mp4) |
-| **Embed with YouTube** | Upload `docs/DEMO.mp4` to YouTube (unlisted), then paste the video URL here so GitHub can show the player. |
-
-For a demo that **plays directly on this page**, upload the video to YouTube and replace the line above with your YouTube link (e.g. `https://www.youtube.com/watch?v=YOUR_VIDEO_ID`). GitHub will render it as an embedded player.
 
 ---
 
